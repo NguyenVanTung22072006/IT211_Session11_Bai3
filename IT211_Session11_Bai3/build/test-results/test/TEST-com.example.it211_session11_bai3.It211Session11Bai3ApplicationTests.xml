@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-05-26T15:49:44.201Z" hostname="LAPTOP-QNTJDKQ3" time="1.999">
+  <properties/>
+  <testcase name="shouldThrowWhenInsufficientStock()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="1.541"/>
+  <testcase name="shouldThrowWhenQuantityInvalid()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.003"/>
+  <testcase name="shouldThrowWhenProductNotFound()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.02"/>
+  <testcase name="shouldCreateCartAutomatically()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.009"/>
+  <testcase name="shouldThrowWhenItemNotFound()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.006"/>
+  <testcase name="shouldRemoveProductSuccessfully()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.205"/>
+  <testcase name="shouldAddProductToCartSuccessfully()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.032"/>
+  <testcase name="shouldFailWhenStockReducedByAnotherUser()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.019"/>
+  <testcase name="shouldRemoveEvenWhenProductDeleted()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.041"/>
+  <testcase name="shouldUpdateQuantitySuccessfully()" classname="com.example.it211_session11_bai3.It211Session11Bai3ApplicationTests" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

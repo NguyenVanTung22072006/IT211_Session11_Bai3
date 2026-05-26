@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.14'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
+}
+jacoco {
+    toolVersion = "0.8.8"
+}
+
+group = 'ra'
+version = '0.0.1-SNAPSHOT'
+description = 'rest-api'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    compileOnly 'org.projectlombok:lombok'
+    runtimeOnly 'com.h2database:h2' // csdl trong bộ nhớ, dùng để test nhanh, không cần cài đặt gì
+    runtimeOnly 'com.mysql:mysql-connector-j' // csdl MySQL, dùng để deploy lên server thật, cần cài đặt MySQL và cấu hình kết nối
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test' // chứa các test library như JUnit, Mockito, AssertJ, v.v.
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(
+            files(classDirectories.files.collect {
+                fileTree(dir: it, exclude: [
+                        '**/entity/**',        // chỉ có field + getter/setter
+                        '**/dto/**',           // chỉ có field + getter/setter
+                        '**/mapper/**',        // mapping đơn giản, ít logic
+                        '**/handler/**',       // exception handler, khó test riêng
+                        '**/exception/**',     // custom exception class
+                        '**/*Application*',    // main class
+                ])
+            })
+    )
+}
